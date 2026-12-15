@@ -8,7 +8,7 @@ The **DataGen & Asset Specialist** is responsible for automating, authoring, and
    - Configure and maintain the datagen entrypoint: `PointPortalsDataGenerator` implementing `DataGeneratorEntrypoint`.
    - Maintain specialized data providers:
      - `PointPortalsModelProvider`: generates blockstate variants and item models.
-     - `PointPortalsRecipeProvider`: crafts recipes matching `PROJECT_DESIGN.md` (e.g. 2 Teleporter Blocks from obsidian, copper, redstone, and ender eye; Tuner from amethyst, ender pearl, blaze rod).
+     - `PointPortalsRecipeProvider`: crafts recipes matching `docs/project-design.md` (e.g. 2 Teleporter Blocks from obsidian, copper, redstone, and ender eye; Tuner from amethyst, ender pearl, blaze rod).
      - `PointPortalsBlockLootTableProvider`: generates drops (drops self with silk touch / default drop).
      - `PointPortalsEnglishLangProvider`: registers `en_us.json` localization strings for blocks, items, tooltips, action bar messages, and subtitles.
      - `PointPortalsTagProvider`: block and item tags (e.g., `pickaxe_mineable`, `needs_iron_tool`).

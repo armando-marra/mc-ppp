@@ -38,5 +38,5 @@ This skill defines the mandatory protocol for adding new features (blocks, items
 
 ### Phase 4: Review and Alignment
 1. Summarize the completed changes.
-2. Confirm alignment against `PROJECT_DESIGN.md`.
+2. Confirm alignment against `docs/project-design.md`.
 3. Document any follow-ups or edge cases to be addressed in subsequent iterations.

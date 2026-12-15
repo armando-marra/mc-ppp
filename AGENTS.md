@@ -55,7 +55,7 @@ Never generate large, monolithic chunks of code in a single turn. All modificati
 1. **Plan:** Propose a focused, self-contained increment (target classes, JSON definitions, or build configs). Define expected behavior and validation criteria.
 2. **Implement:** Write clean, modular, production-ready Java 25 code and valid JSON files. Ensure proper imports and official Mojang mapping usage for Minecraft 26.2.
 3. **Verify:** Run `./gradlew build` (and `./gradlew runDatagen` when modifying assets/data). Inspect compilation logs, warnings, and mapping errors. Fix any failure immediately before proceeding.
-4. **Review & Refine:** Summarize what was accomplished, ensure adherence to `PROJECT_DESIGN.md`, and obtain user alignment for the next increment.
+4. **Review & Refine:** Summarize what was accomplished, ensure adherence to `docs/project-design.md`, and obtain user alignment for the next increment.
 
 ---
 
