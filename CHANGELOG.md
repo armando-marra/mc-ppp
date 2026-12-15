@@ -9,6 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.3.0] - 2026-12-15
+
+### Changed
+
+- Ported to **Minecraft 26.4**: Fabric Loader bumped to 0.20.1, Fabric API to `0.169.4+26.4` and Fabric Loom to 1.19.7.
+- Replaced the removed `SoundType` with the 26.4 data-driven `BlockSoundSets.STONE` for the Teleporter's stone sounds.
+- Moved the Teleporter renderer into the new client registry via `Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ...)`.
+- Updated the portal guide's default keys to `InputConstants` (the LWJGL/GLFW bindings are no longer on the client classpath) and the renderer to the new `PoseStack.rotate`/`rotateDegrees`.
+- Updated APIs renamed or removed in 26.4: `getUpdateTag(HolderGetter.Provider)`, the three-argument `MapDecorationType`, `Math.clamp` in place of `Mth.clamp`, and the `BlockSoundCollection`-based amethyst hit sound.
+- Regenerated data assets for the 26.4 pack formats (data pack 129, resource pack 104): recipe advancements now declare `recipes`, loot tables inline `condition` and use integer `rolls`.
+- Hardened the cross-dimension GameTests: the tick-2 arrival assertions now poll for up to 40 ticks instead of failing when a lagging test server delays the arrival, removing the intermittent failures seen under load.
+- All **41 server GameTests pass** on Minecraft 26.4 with the packaged 0.3.0 mod.
+
+---
+
 ## [0.2.2] - 2026-11-28
 
 ### Added

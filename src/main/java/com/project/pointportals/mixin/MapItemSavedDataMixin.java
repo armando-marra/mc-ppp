@@ -11,7 +11,6 @@ import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.maps.MapDecorationType;
@@ -54,8 +53,8 @@ abstract class MapItemSavedDataMixin extends SavedData implements PortalMapMarke
 		// Vanilla leaves a one-pixel margin for decorations relative to the terrain.
 		int radius = 63 << map.scale;
 		addDecoration(PortalMapMarker.type(), null, "pointportals:" + marker.pos().asLong(),
-			Mth.clamp(marker.pos().getX() + 0.5, map.centerX - radius, map.centerX + radius),
-			Mth.clamp(marker.pos().getZ() + 0.5, map.centerZ - radius, map.centerZ + radius), 0,
+			Math.clamp(marker.pos().getX() + 0.5, map.centerX - radius, map.centerX + radius),
+			Math.clamp(marker.pos().getZ() + 0.5, map.centerZ - radius, map.centerZ + radius), 0,
 			marker.label().isEmpty() ? null : Component.literal(marker.label()));
 		setDirty();
 	}

@@ -19,7 +19,6 @@ import net.minecraft.client.gui.components.toasts.SystemToast;
 import net.minecraft.client.gui.screens.inventory.BookViewScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.CommonComponents;
-import org.lwjgl.glfw.GLFW;
 
 final class PortalGuide {
 	private static final SystemToast.SystemToastId GUIDE_HINT = new SystemToast.SystemToastId(8000L);
@@ -29,12 +28,12 @@ final class PortalGuide {
 
 	static void initialize() {
 		var category = KeyMapping.Category.register(PointPortals.id("portals"));
-		var open = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.pointportals.guide", GLFW.GLFW_KEY_K, category));
+		var open = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.pointportals.guide", InputConstants.KEY_K, category));
 		ClientLifecycleEvents.CLIENT_STARTED.register(client -> {
 			if (!open.isDefault()) return;
 			// Options now include saved bindings and keys registered by other mods.
-			for (int code : new int[]{GLFW.GLFW_KEY_K, GLFW.GLFW_KEY_KP_MULTIPLY, GLFW.GLFW_KEY_KP_DIVIDE}) {
-				var candidate = InputConstants.Type.KEYSYM.getOrCreate(code);
+			for (int code : new int[]{InputConstants.KEY_K, InputConstants.KEY_MULTIPLY, InputConstants.KEY_SLASH}) {
+				var candidate = InputConstants.Type.KEYBOARD.getOrCreate(code);
 				if (Arrays.stream(client.options.keyMappings).noneMatch(other -> other != open
 						&& (other.matches(candidate) || other.getDefaultKey().equals(candidate)))) {
 					open.setKey(candidate);

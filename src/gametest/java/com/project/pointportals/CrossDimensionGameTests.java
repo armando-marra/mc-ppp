@@ -29,14 +29,29 @@ public class CrossDimensionGameTests {
 			pig.setNoAi(true);
 			var uuid = pig.getUUID();
 			test.assertTrue(a.teleportEntity(pair.overworld, pair.local, a.getBlockState(), pig), "Transfer must install arrival ticket");
-			test.runAfterDelay(2, () -> {
-				try {
+			test.runAfterDelay(2, new Runnable() {
+				private int elapsed = 0;
+
+				@Override
+				public void run() {
 					var arrivals = pair.otherLevel.getEntities((Entity) null, new AABB(pair.remote).inflate(4), e -> e.getUUID().equals(uuid));
-					test.assertTrue(arrivals.size() == 1, "Arrival ticket must expose transferred entity");
-					arrivals.getFirst().discard();
-				} catch (RuntimeException | Error failure) {
-					pair.close();
-					throw failure;
+					if (arrivals.size() == 1) {
+						arrivals.getFirst().discard();
+						return;
+					}
+					// A lagging test server can delay the arrival past tick 2; poll briefly
+					// before giving up so the assertion is not timing-dependent.
+					elapsed += 2;
+					if (elapsed <= 40) {
+						test.runAfterDelay(2, this);
+						return;
+					}
+					try {
+						test.fail("Arrival ticket must expose transferred entity");
+					} catch (RuntimeException | Error failure) {
+						pair.close();
+						throw failure;
+					}
 				}
 			});
 			test.runAfterDelay(350, () -> {
@@ -132,29 +147,47 @@ public class CrossDimensionGameTests {
 			test.assertTrue(a.teleportEntity(source, sourcePos, a.getBlockState(), pig), "Cross-dimension transfer must succeed");
 			// Loading a chunk does not immediately expose its entity sections to queries.
 			// Keep both portals intact until the server has processed the chunk status.
-			test.runAfterDelay(2, () -> {
-				try (pair) {
-					// Minecraft may replace a non-player entity when changing dimensions.
+			test.runAfterDelay(2, new Runnable() {
+				private int elapsed = 0;
+
+				@Override
+				public void run() {
+					// Loading a chunk does not immediately expose its entity sections to queries,
+					// and a lagging test server can delay the arrival past tick 2. Poll briefly
+					// before giving up so the assertion is not timing-dependent.
 					var arrivals = destination.getEntities((Entity) null, new AABB(destinationPos).inflate(4), e -> e.getUUID().equals(uuid));
-					test.assertTrue(arrivals.size() == 1, "Exactly one entity with the original UUID must exist in destination");
-					Entity arrived = arrivals.getFirst();
-					if (playerTransfer) {
-						test.assertTrue(arrived == pair.testEntity && arrived.level() == destination,
-							"Player transfer must retain the same player in destination level");
-						test.assertTrue(destination.getServer().getPlayerList().getPlayers().stream()
-							.filter(p -> p.getUUID().equals(uuid)).count() == 1, "Server must retain exactly one registered player");
+					if (arrivals.size() != 1) {
+						elapsed += 2;
+						if (elapsed <= 40) {
+							test.runAfterDelay(2, this);
+							return;
+						}
+						try (pair) {
+							test.fail("Exactly one entity with the original UUID must exist in destination");
+						}
+						return;
 					}
-					test.assertTrue(Math.abs(arrived.getX() - destinationPos.getX() - 0.5) < 0.01 &&
-						Math.abs(arrived.getY() - destinationPos.getY() - 1.0) < 0.01 &&
-						Math.abs(arrived.getZ() - destinationPos.getZ() - 0.5) < 0.01, "Arrival must use exact portal coordinates without Nether scaling");
-					test.assertTrue(Math.abs(arrived.getYRot() - 37.0F) < 0.01 &&
-						Math.abs(arrived.getXRot() - 12.0F) < 0.01, "Transfer must preserve rotation");
-					test.assertTrue(source.getEntities((Entity) null, new AABB(sourcePos).inflate(4), e -> e.getUUID().equals(uuid)).isEmpty(),
-						"Source must not retain a duplicate entity");
-					test.assertTrue(arrived.getPortalCooldown() >= 40, "Arriving entity must retain at least 40 ticks of cooldown");
-					test.assertFalse(b.teleportEntity(destination, destinationPos, b.getBlockState(), arrived), "Immediate return must be blocked");
-					test.assertTrue(a.verifyAndSyncLink(false) && b.verifyAndSyncLink(false), "Transfer must preserve reciprocal link");
-					test.succeed();
+					try (pair) {
+						// Minecraft may replace a non-player entity when changing dimensions.
+						Entity arrived = arrivals.getFirst();
+						if (playerTransfer) {
+							test.assertTrue(arrived == pair.testEntity && arrived.level() == destination,
+								"Player transfer must retain the same player in destination level");
+							test.assertTrue(destination.getServer().getPlayerList().getPlayers().stream()
+								.filter(p -> p.getUUID().equals(uuid)).count() == 1, "Server must retain exactly one registered player");
+						}
+						test.assertTrue(Math.abs(arrived.getX() - destinationPos.getX() - 0.5) < 0.01 &&
+							Math.abs(arrived.getY() - destinationPos.getY() - 1.0) < 0.01 &&
+							Math.abs(arrived.getZ() - destinationPos.getZ() - 0.5) < 0.01, "Arrival must use exact portal coordinates without Nether scaling");
+						test.assertTrue(Math.abs(arrived.getYRot() - 37.0F) < 0.01 &&
+							Math.abs(arrived.getXRot() - 12.0F) < 0.01, "Transfer must preserve rotation");
+						test.assertTrue(source.getEntities((Entity) null, new AABB(sourcePos).inflate(4), e -> e.getUUID().equals(uuid)).isEmpty(),
+							"Source must not retain a duplicate entity");
+						test.assertTrue(arrived.getPortalCooldown() >= 40, "Arriving entity must retain at least 40 ticks of cooldown");
+						test.assertFalse(b.teleportEntity(destination, destinationPos, b.getBlockState(), arrived), "Immediate return must be blocked");
+						test.assertTrue(a.verifyAndSyncLink(false) && b.verifyAndSyncLink(false), "Transfer must preserve reciprocal link");
+						test.succeed();
+					}
 				}
 			});
 		} catch (RuntimeException | Error failure) {

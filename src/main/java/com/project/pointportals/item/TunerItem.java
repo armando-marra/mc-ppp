@@ -59,7 +59,7 @@ public class TunerItem extends Item {
 		if (player != null && player.isShiftKeyDown()) {
 			if (stack.has(ModDataComponents.PORTAL_TARGET)) {
 				stack.remove(ModDataComponents.PORTAL_TARGET);
-				level.playSound(null, clickedPos, SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.PLAYERS, 1.0F, 1.2F);
+				level.playSound(null, clickedPos, SoundEvents.AMETHYST_BLOCK.hitSound().orElseThrow().value(), SoundSource.PLAYERS, 1.0F, 1.2F);
 				player.sendOverlayMessage(Component.translatable("message.pointportals.tuner_cleared").withStyle(ChatFormatting.YELLOW));
 				return InteractionResult.SUCCESS;
 			} else if (clickedState.getValue(TeleporterBlock.LINKED)) {

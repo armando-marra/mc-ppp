@@ -27,7 +27,7 @@ public record PortalMapMarker(BlockPos pos, UUID portalId, String label) {
 
 	public static void initialize() {
 		Registry.register(BuiltInRegistries.MAP_DECORATION_TYPE, TYPE,
-			new MapDecorationType(TYPE.identifier(), true, MapDecorationType.NO_MAP_COLOR, false, true));
+			new MapDecorationType(TYPE.identifier(), true, true));
 	}
 
 	public static Holder<MapDecorationType> type() {

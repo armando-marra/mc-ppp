@@ -1,7 +1,7 @@
 # Point-to-Point Portals - Agent Constitution (`AGENTS.md`)
 
 ## 1. Project Overview & Architecture Vision
-**Point-to-Point Portals** is a Minecraft Fabric mod (Minecraft Java Edition 26.2+, Java 25, Fabric API) engineered to provide an immersive, balanced fast-travel mechanism deeply integrated with vanilla mechanics (Redstone and exploration).
+**Point-to-Point Portals** is a Minecraft Fabric mod (Minecraft Java Edition 26.4+, Java 25, Fabric API) engineered to provide an immersive, balanced fast-travel mechanism deeply integrated with vanilla mechanics (Redstone and exploration).
 
 ### Core Architectural Axioms
 1. **Strict 1-to-1 Exclusive Pairing:**
@@ -25,8 +25,8 @@
 ---
 
 ## 2. Technical Stack & Coding Standards
-- **Target Platform:** Minecraft 26.2+ (Java Edition)
-- **Mod Loader:** Fabric Loader (>= 0.19.5); Fabric API >= 0.159.0 for Minecraft 26.2.
+- **Target Platform:** Minecraft 26.4+ (Java Edition)
+- **Mod Loader:** Fabric Loader (>= 0.20.1); Fabric API >= 0.169.4 for Minecraft 26.4.
 - **Toolchain:** Gradle 9.x with Fabric Loom 1.19+, Java 25 (`JavaCompile.release = 25`)
 - **Mappings:** Official Mojang Mappings (built into modern Fabric Loom)
 - **Base Package:** `com.project.pointportals`
@@ -34,7 +34,7 @@
 - **Modern Item Data Persistence:**
    - **Data Components ONLY:** Modern Minecraft (1.20.5+ through 26.x+) uses `DataComponentType`. Legacy `ItemStack` NBT is deprecated/removed. All item metadata (such as `TunerItem` selected portal position and dimension) must strictly use custom registered `DataComponentType<T>`.
 - **BlockEntity Persistence:**
-   - Custom `BlockEntity` persistence uses `saveAdditional(ValueOutput)` and `loadAdditional(ValueInput)`, matching Minecraft 26.2 official Mojang mappings.
+   - Custom `BlockEntity` persistence uses `saveAdditional(ValueOutput)` and `loadAdditional(ValueInput)`, matching Minecraft 26.4 official Mojang mappings.
 - **Event Handling & Registry:**
    - Use standard Fabric API registry hooks (`Registry.register(BuiltInRegistries.BLOCK, ...)`, `Registry.register(BuiltInRegistries.ITEM, ...)`, etc.).
    - Asset and data generation must leverage `FabricDataGenerator` entrypoint.
@@ -53,7 +53,7 @@ Never generate large, monolithic chunks of code in a single turn. All modificati
 ```
 
 1. **Plan:** Propose a focused, self-contained increment (target classes, JSON definitions, or build configs). Define expected behavior and validation criteria.
-2. **Implement:** Write clean, modular, production-ready Java 25 code and valid JSON files. Ensure proper imports and official Mojang mapping usage for Minecraft 26.2.
+2. **Implement:** Write clean, modular, production-ready Java 25 code and valid JSON files. Ensure proper imports and official Mojang mapping usage for Minecraft 26.4.
 3. **Verify:** Run `./gradlew build` (and `./gradlew runDatagen` when modifying assets/data). Inspect compilation logs, warnings, and mapping errors. Fix any failure immediately before proceeding.
 4. **Review & Refine:** Summarize what was accomplished, ensure adherence to `docs/project-design.md`, and obtain user alignment for the next increment.
 

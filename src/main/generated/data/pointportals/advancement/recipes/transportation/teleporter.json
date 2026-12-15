@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "pointportals:teleporter"
+        "recipes": "pointportals:teleporter"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

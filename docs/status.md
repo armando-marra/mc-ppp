@@ -6,9 +6,9 @@ procedures are in [`portal-regression-checks.md`](portal-regression-checks.md).
 
 ## Baseline
 
-- **Version:** 0.2.2 (defined in `gradle.properties`).
-- **Target:** Minecraft Java Edition 26.2+, Fabric Loader >= 0.19.5, Fabric API >= 0.159.0.
-- **Toolchain:** Java 25, Gradle 9.x, Fabric Loom 1.19.4, official Mojang mappings.
+- **Version:** 0.3.0 (defined in `gradle.properties`).
+- **Target:** Minecraft Java Edition 26.4+, Fabric Loader >= 0.20.1, Fabric API >= 0.169.4.
+- **Toolchain:** Java 25, Gradle 9.x, Fabric Loom 1.19.7, official Mojang mappings.
 
 ## Implemented
 
@@ -35,8 +35,9 @@ procedures are in [`portal-regression-checks.md`](portal-regression-checks.md).
 - 1,440-operation loading benchmark (36 cells, 917 explicit `getChunk` calls
   over 5 ms); results, attribution limits and next experiment are documented in
   [`loading-performance-results.md`](loading-performance-results.md).
-- Dedicated-server startup and clean shutdown with Minecraft 26.2, Loader 0.19.5
-  and Fabric API 0.159.0+26.2 (0.0.11 packaged JAR).
+- Dedicated-server startup, registry loading and clean shutdown with Minecraft
+  26.4, Loader 0.20.1 and Fabric API 0.169.4+26.4 (0.3.0 packaged JAR, all 41
+  GameTests passing).
 
 ## Remaining work
 

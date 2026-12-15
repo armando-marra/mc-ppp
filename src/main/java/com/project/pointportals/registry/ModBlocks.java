@@ -8,7 +8,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 public final class ModBlocks {
@@ -17,7 +17,7 @@ public final class ModBlocks {
 		TeleporterBlock::new,
 		BlockBehaviour.Properties.of()
 			.strength(4.0F, 9.0F)
-			.sound(SoundType.STONE)
+			.sound(BlockSoundSets.STONE)
 			.requiresCorrectToolForDrops()
 			.lightLevel(state -> {
 				if (state.getValue(TeleporterBlock.LINKED)) {

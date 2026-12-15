@@ -10,10 +10,18 @@ Benchmarks remain a separate, manual task.
 ## Steps
 
 1. Set `mod_version` in `gradle.properties` and add matching release notes in
-   [`CHANGELOG.md`](../CHANGELOG.md), then commit.
-2. For a **stable** release, integrate that commit into `main` and verify it
+   [`CHANGELOG.md`](../CHANGELOG.md).
+2. Keep the **version compatibility table** in
+   [`README.md`](../README.md) in sync: add (or update) the row for the new
+   version with its Minecraft, Fabric Loader and Fabric API requirements, and
+   update the badge versions and the "current project version" line. The table
+   must always match what `gradle.properties` pins, because a mod JAR is only
+   valid for the Minecraft version it was compiled against.
+3. Run `./gradlew build` locally to compile the mod and pass the server
+   GameTests, then commit the version, changelog and README changes together.
+4. For a **stable** release, integrate that commit into `main` and verify it
    locally. For a **release candidate**, use a commit on `devel`.
-3. Create and push the matching tag, for example `v0.2.2` or `v0.2.2-rc.1`.
+5. Create and push the matching tag, for example `v0.3.0` or `v0.3.0-rc.1`.
    These are examples — the current version remains defined in
    `gradle.properties`.
 
@@ -26,10 +34,10 @@ resulting packages and publishes a GitHub Release with the mod JAR, sources
 JAR and `SHA256SUMS.txt`.
 
 Published files include the mod version, Minecraft version and loader, for
-example `pointportals-0.2.2-mc26.2-fabric.jar` and
-`pointportals-0.2.2-mc26.2-fabric-sources.jar`. These names are staged in
+example `pointportals-0.3.0-mc26.4-fabric.jar` and
+`pointportals-0.3.0-mc26.4-fabric-sources.jar`. These names are staged in
 `build/release`; original Gradle outputs in `build/libs` are unchanged. The
-tag remains plain SemVer with a `v` prefix (for example `v0.2.2`). Only the
+tag remains plain SemVer with a `v` prefix (for example `v0.3.0`). Only the
 runtime JAR requires expanded version metadata; the sources JAR includes the
 original resource template. RCs are prereleases; older stable versions do not
 replace a newer stable release as Latest.

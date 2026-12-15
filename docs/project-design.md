@@ -7,9 +7,9 @@ and roadmap are in [`status.md`](status.md).
 
 ## Target platform & toolchain
 
-- **Minecraft:** Java Edition 26.2+
-- **Mod Loader:** Fabric Loader >= 0.19.5; Fabric API >= 0.159.0
-- **Toolchain:** Java 25, Gradle 9.x, Fabric Loom 1.19.4, official Mojang mappings
+- **Minecraft:** Java Edition 26.4+
+- **Mod Loader:** Fabric Loader >= 0.20.1; Fabric API >= 0.169.4
+- **Toolchain:** Java 25, Gradle 9.x, Fabric Loom 1.19.7, official Mojang mappings
 - **Base package:** `com.project.pointportals`
 - **Mod ID:** `pointportals`
 - Effective versions are pinned in [`gradle.properties`](../gradle.properties).

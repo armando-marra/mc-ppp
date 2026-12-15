@@ -2,13 +2,13 @@
 
 ## Automated server tests
 
-The default compatibility baseline in `gradle.properties` is Minecraft 26.2,
-Fabric Loader 0.19.5 and Fabric API `0.159.0+26.2`. The 0.2.0 suite contains
-39 regression tests. The 0.0.11 packaged runtime JAR was also loaded by
-an isolated Fabric production server using those versions: mod registration,
-world startup (`Done`) and clean shutdown succeeded. This startup check does
-not establish real-client rendering, networking or gameplay correctness with
-other mods installed. No benchmark is needed for this compatibility check.
+The default compatibility baseline in `gradle.properties` is Minecraft 26.4,
+Fabric Loader 0.20.1 and Fabric API `0.169.4+26.4`. The 0.3.0 suite contains
+41 regression tests. The packaged runtime JAR was also loaded by an isolated
+Fabric production server using those versions: mod registration, world startup
+(`Done`) and clean shutdown succeeded. This startup check does not establish
+real-client rendering, networking or gameplay correctness with other mods
+installed. No benchmark is needed for this compatibility check.
 
 Run `./gradlew build` to compile the mod and execute the server GameTests.
 Run `./gradlew runGameTest` to run just the gameplay suite. Tests live in

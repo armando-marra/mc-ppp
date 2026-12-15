@@ -96,13 +96,13 @@ public final class TeleporterRenderer implements BlockEntityRenderer<TeleporterB
 		float u0 = state.u0, u1 = state.u1, v0 = state.v0, v1 = state.v1;
 		poses.pushPose();
 		poses.translate(0.5, 2.12, 0.5);
-		poses.mulPose(Axis.YP.rotation(state.yaw));
+		poses.rotate(Axis.YP, state.yaw);
 		collector.submitCustomGeometry(poses, PORTAL.renderType(RenderTypes::entityTranslucentEmissive),
 			(pose, vertices) -> draw(pose, vertices, u0, u1, v0, v1));
 		collector.submitCustomGeometry(poses, RenderTypes.debugQuads(), TeleporterRenderer::drawRim);
 		if (!state.label.isEmpty()) {
 			// Keep the label in the oval's plane and readable from either side.
-			if (state.labelOnBack) poses.mulPose(Axis.YP.rotationDegrees(180));
+			if (state.labelOnBack) poses.rotateDegrees(Axis.YP, 180);
 			submitLabel(state.label, poses, collector);
 		}
 		poses.popPose();
@@ -127,7 +127,7 @@ public final class TeleporterRenderer implements BlockEntityRenderer<TeleporterB
 				float sin = (float) Math.sin(angle), cos = (float) Math.cos(angle);
 				poses.pushPose();
 				poses.translate(LABEL_RX * sin, LABEL_RY * cos, 0.005F);
-				poses.mulPose(Axis.ZP.rotation((float) Math.atan2(-LABEL_RY * sin, LABEL_RX * cos)));
+				poses.rotate(Axis.ZP, (float) Math.atan2(-LABEL_RY * sin, LABEL_RX * cos));
 				poses.scale(scale, -scale, scale);
 				collector.submitText(poses, -advance / 2F, -font.lineHeight, glyph, false,
 					Font.DisplayMode.NORMAL, 15728880, 0xFF50F0FF, 0, 0xFFAE48FF);

@@ -1,13 +1,28 @@
 # Point-to-Point Portals (`mc-ppp`)
 
-[![Minecraft](https://img.shields.io/badge/Minecraft-26.2%2B-brightgreen.svg)](https://www.minecraft.net/)
-[![Fabric Loader](https://img.shields.io/badge/Fabric-0.19.5%2B-blue.svg)](https://fabricmc.net/)
+[![Minecraft](https://img.shields.io/badge/Minecraft-26.4%2B-brightgreen.svg)](https://www.minecraft.net/)
+[![Fabric Loader](https://img.shields.io/badge/Fabric-0.20.1%2B-blue.svg)](https://fabricmc.net/)
 [![Java](https://img.shields.io/badge/Java-25-orange.svg)](https://adoptium.net/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **Point-to-Point Portals** is a Minecraft Fabric mod engineered to provide an immersive, balanced fast-travel mechanism deeply integrated with vanilla mechanics (Redstone automation and exploration).
 
 Unlike traditional teleportation mods that rely on text menus or sprawling global networks, Point-to-Point Portals introduces physical blocks that form **strict, exclusive 1-to-1 pairs** (`Portal A <-> Portal B`). Each link acts as a dedicated bidirectional wormhole bridging distant coordinates or different dimensions, requiring continuous Redstone power to remain open.
+
+---
+
+## 🧩 Version Compatibility
+
+Each mod JAR is built for **exactly one Minecraft version** and cannot be
+moved to another: pick the release that matches your server.
+
+| Mod version | Minecraft | Fabric Loader | Fabric API |
+|---|---|---|---|
+| **0.3.0** (current) | **26.4** | >= 0.20.1 | >= 0.169.4+26.4 |
+| 0.0.1 – 0.2.2 | 26.2 | >= 0.19.5 | >= 0.159.0+26.2 |
+
+Every new release adds a row here; the checklist that keeps this table in sync
+lives in [`docs/release-process.md`](docs/release-process.md).
 
 ---
 
@@ -107,10 +122,10 @@ The Teleporter uses original copper-and-obsidian textures. Standby and active pa
 
 ## 🏗️ Technical Architecture & Standards
 
-- **Target Platform:** Minecraft Java Edition 26.2+
-- **Mod Loader:** Fabric Loader >= 0.19.5
-- **Fabric API:** >= 0.159.0, using the build for Minecraft 26.2
-- **Toolchain:** Gradle 9.8+, Fabric Loom 1.19+, Java 25; official Mojang mappings
+- **Target Platform:** Minecraft Java Edition 26.4+
+- **Mod Loader:** Fabric Loader >= 0.20.1
+- **Fabric API:** >= 0.169.4, using the build for Minecraft 26.4
+- **Toolchain:** Gradle 9.8+, Fabric Loom 1.19.7+, Java 25; official Mojang mappings
 - **Data Persistence:** Modern `DataComponentType` (strictly zero legacy NBT on ItemStacks).
 - **Registries:** Built on standard Fabric API and Minecraft built-in registries.
 - **Agent Governance:** Development follows the **Iterative Refinement Pattern** (`Plan -> Implement -> Verify -> Refine`). See [`AGENTS.md`](AGENTS.md).
@@ -127,16 +142,14 @@ Gradle uses a Java 25 toolchain. Set `JAVA_HOME` to a JDK 25 installation
 before running the wrapper; Loom also requires Java 25 to run Gradle itself.
 Keep machine-specific JDK paths in your user Gradle configuration, outside this repository.
 
-The development baseline is Minecraft 26.2, Fabric Loader 0.19.5 and Fabric API
-`0.159.0+26.2`. The current suite contains 41 server GameTests. Dedicated-server
-startup and clean shutdown were verified with the 0.0.11 packaged mod on this
-combination. The real-client regression checks the oval's appearance,
-animation, label visibility and activation states, plus map rendering, copies,
-pair details and persistence across world reloads. Earlier Loader
-0.19.x versions and Minecraft versions before 26.2 are not supported by this
-change. A real-client gameplay check remains separate from these automated
-tests. The relaxed requirements apply starting with **0.0.11**; previously published
-0.0.10 and 0.0.9 JARs still require Loader >= 0.20.1.
+The development baseline is Minecraft 26.4, Fabric Loader 0.20.1 and Fabric API
+`0.169.4+26.4`. The current suite contains 41 server GameTests; dedicated-server
+startup and clean shutdown are verified on this combination. The real-client
+regression checks the oval's appearance, animation, label visibility and
+activation states, plus map rendering, copies, pair details and persistence
+across world reloads. Earlier Loader versions and Minecraft versions before
+26.4 are not supported. See the [Version Compatibility](#-version-compatibility)
+table for what each mod release requires.
 
 ### Common Gradle Commands
 
@@ -170,7 +183,7 @@ tests. The relaxed requirements apply starting with **0.0.11**; previously publi
 
 ## Releases
 
-The current project version is **0.2.2**. Publication starts after pushing
+The current project version is **0.3.0**. Publication starts after pushing
 the matching version tag.
 
 Release automation runs only when a `v*` tag is pushed. Pushes and pull requests
